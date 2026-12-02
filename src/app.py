@@ -14,5 +14,11 @@ PROMPT_BUILDERS: dict[str, PromptBuilder] = {
 
 
 def analyze_issue(issue: str, prompt_version: str) -> str:
-    # TODO: STUDENT IMPLEMENT
-    pass
+    """Build the selected prompt for an issue and return the model's response."""
+    builder = PROMPT_BUILDERS.get(str(prompt_version).strip().lower())
+    if builder is None:
+        choices = ", ".join(PROMPT_BUILDERS)
+        raise ValueError(
+            f"unknown prompt version {prompt_version!r}; choose one of: {choices}"
+        )
+    return generate_text(builder(issue))
