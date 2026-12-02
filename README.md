@@ -68,3 +68,4 @@ Prompt V2: Observation: The prompt adds a senior-engineer role and asks for like
 Prompt V3: Observation: The prompt requires Summary, Likely Causes, Investigation Steps, and Recommended Fix sections. The model again produced only repeated "factors" and none of the requested sections.
 
 With `tiny-gpt2`, none of the prompts produced a useful analysis, and all three outputs were identical after the prompt. This 2.5 MB test model does not follow instructions, so it cannot show differences between prompt styles; it is useful for checking that the pipeline runs end to end. By design, V3 should give the most reviewable responses because it asks for fixed sections, but confirming this requires an instruction-tuned model.
+![Prompt versions with tiny-gpt2](prompt_versions_tiny_gpt2.png)
