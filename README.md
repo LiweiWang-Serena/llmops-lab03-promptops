@@ -59,13 +59,12 @@ Run the examples with `v1`, `v2`, and `v3` to compare the generated responses.
 
 ## Prompt Evaluation
 
-Prompt V1:
-Observation: The direct instruction is concise and gives the model broad freedom, so the response is often quick but may omit investigation detail.
+All three prompts were run with the default model, `sshleifer/tiny-gpt2`, on the issue "The application returns HTTP 503 errors under heavy traffic." using greedy decoding and up to 80 new tokens.
 
-Prompt V2:
-Observation: Adding an engineering role and requested diagnostic context encourages discussion of causes, checks, and a safer fix.
+Prompt V1: Observation: The prompt is a single direct instruction. The model echoed the prompt and then repeated the word "factors" for all 80 new tokens.
 
-Prompt V3:
-Observation: The explicit section structure produces the most scannable and useful response for comparing incidents because it separates diagnosis from action.
+Prompt V2: Observation: The prompt adds a senior-engineer role and asks for likely causes, checks to run, and a safe fix. The output was identical to V1: the prompt followed by "factors" repeated 80 times.
 
-Prompt V3 produced the most useful responses overall because its required sections make the result easier to review and apply. The exact quality still depends on the small model and the issue supplied.
+Prompt V3: Observation: The prompt requires Summary, Likely Causes, Investigation Steps, and Recommended Fix sections. The model again produced only repeated "factors" and none of the requested sections.
+
+With `tiny-gpt2`, none of the prompts produced a useful analysis, and all three outputs were identical after the prompt. This 2.5 MB test model does not follow instructions, so it cannot show differences between prompt styles; it is useful for checking that the pipeline runs end to end. By design, V3 should give the most reviewable responses because it asks for fixed sections, but confirming this requires an instruction-tuned model.
